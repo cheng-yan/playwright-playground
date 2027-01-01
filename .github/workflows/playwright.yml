@@ -1,0 +1,53 @@
+name: Playwright tests
+
+on:
+  push:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: ${{ matrix.shard }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false # Let the other shards finish when one fails.
+      matrix:
+        # .NET has no --shard option, so each job runs one part of the suite by filter.
+        shard: [Week1, Week2, Week3, Week4]
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: 10.0.x
+
+      - name: Build
+        run: dotnet build
+
+      # GitHub's runners come with Edge. Only the video tool is missing.
+      - name: Install ffmpeg
+        run: pwsh tests/Playground.Tests/bin/Debug/net10.0/playwright.ps1 install ffmpeg
+
+      - name: Test
+        run: dotnet test --no-build --filter "FullyQualifiedName~${{ matrix.shard }}" --logger trx --results-directory artifacts/results
+
+      # Download this from the run's page, then open the trace .zip at https://trace.playwright.dev
+      - name: Upload traces and results
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: artifacts-${{ matrix.shard }}
+          path: artifacts
+          retention-days: 7
+
+  docker:
+    name: Docker
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - run: docker build -t playground .
+      - run: docker run --rm --init --ipc=host playground --filter "FullyQualifiedName~Week1"

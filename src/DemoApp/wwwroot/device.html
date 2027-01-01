@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Device | Playground</title>
+  <link rel="stylesheet" href="/site.css">
+</head>
+<body>
+<main>
+  <h1>Device</h1>
+  <dl>
+    <dt>Width</dt><dd data-test="width"></dd>
+    <dt>Language</dt><dd data-test="language"></dd>
+    <dt>Time zone</dt><dd data-test="timezone"></dd>
+    <dt>Colour scheme</dt><dd data-test="scheme"></dd>
+    <dt>Connection</dt><dd data-test="online"></dd>
+    <dt>Location</dt><dd data-test="location"></dd>
+  </dl>
+  <button>Find me</button>
+  <script>
+    const set = (k, v) => document.querySelector(`[data-test=${k}]`).textContent = v;
+    set('width', innerWidth);
+    set('language', navigator.language);
+    set('timezone', Intl.DateTimeFormat().resolvedOptions().timeZone);
+    set('scheme', matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    const online = () => set('online', navigator.onLine ? 'online' : 'offline');
+    online(); addEventListener('online', online); addEventListener('offline', online);
+    document.querySelector('button').onclick = () =>
+      navigator.geolocation.getCurrentPosition(p => set('location', `${p.coords.latitude}, ${p.coords.longitude}`), () => set('location', 'denied'));
+  </script>
+</main>
+</body>
+</html>

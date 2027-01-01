@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Interactions | Playground</title>
+  <link rel="stylesheet" href="/site.css">
+</head>
+<body>
+<main>
+  <h1>Interactions</h1>
+  <section class="menu"><span>Account menu</span><ul><li><a href="#profile">Profile</a></li></ul></section>
+  <section>
+    <button id="multi">Click target</button>
+    <p role="status"></p>
+  </section>
+  <section>
+    <div id="card" draggable="true" class="box">Card</div>
+    <div class="box" data-test="done-column">Done:</div>
+  </section>
+  <section><label>Editor <textarea></textarea></label></section>
+  <section><user-badge></user-badge></section>
+  <section style="margin-top: 120vh"><button onclick="this.textContent = 'Found me'">Far below</button></section>
+  <script>
+    const out = t => document.querySelector('[role=status]').textContent = t;
+    const multi = document.querySelector('#multi');
+    multi.onclick = e => out(e.shiftKey ? 'shift click' : 'click');
+    multi.ondblclick = () => out('double click');
+    multi.oncontextmenu = e => { e.preventDefault(); out('right click'); };
+    const card = document.querySelector('#card'), done = document.querySelector('[data-test=done-column]');
+    done.ondragover = e => e.preventDefault();
+    done.ondrop = e => { e.preventDefault(); done.append(card); };
+    customElements.define('user-badge', class extends HTMLElement {
+      connectedCallback() {
+        this.attachShadow({ mode: 'open' }).innerHTML = '<button>Follow</button>';
+        this.shadowRoot.querySelector('button').onclick = e => e.target.textContent = 'Following';
+      }
+    });
+  </script>
+</main>
+</body>
+</html>

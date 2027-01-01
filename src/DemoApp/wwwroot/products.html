@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Products | Playground</title>
+  <link rel="stylesheet" href="/site.css">
+</head>
+<body>
+<main>
+  <h1>Products</h1>
+  <ul aria-label="Products">
+    <li data-test="product"><h2>Keyboard</h2><p>$80</p><button>Add to cart</button></li>
+    <li data-test="product"><h2>Mouse</h2><p>$25</p><button>Add to cart</button></li>
+    <li data-test="product"><h2>Monitor</h2><p>$300</p><p>Out of stock</p><button disabled>Add to cart</button></li>
+    <li data-test="product" hidden><h2>Secret item</h2><p>$1</p><button>Add to cart</button></li>
+  </ul>
+  <p role="status">Cart: <span data-test="cart-count">0</span></p>
+  <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Company logo" title="Our logo" width="40" height="40">
+  <script>
+    const count = document.querySelector('[data-test=cart-count]');
+    document.querySelectorAll('li button').forEach(b => b.onclick = () => count.textContent = +count.textContent + 1);
+  </script>
+</main>
+</body>
+</html>

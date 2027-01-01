@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Files | Playground</title>
+  <link rel="stylesheet" href="/site.css">
+</head>
+<body>
+<main>
+  <h1>Files</h1>
+  <p><label>Choose files <input type="file" multiple></label></p>
+  <p><button onclick="document.querySelector('input').click()">Browse</button></p>
+  <div class="box" data-test="dropzone">Drop files here</div>
+  <ul aria-label="Selected files"></ul>
+  <p><a href="/download/report">Download report</a></p>
+  <script>
+    const show = files => document.querySelector('ul').innerHTML = [...files].map(f => `<li>${f.name}</li>`).join('');
+    document.querySelector('input').onchange = e => show(e.target.files);
+    const zone = document.querySelector('[data-test=dropzone]');
+    zone.ondragover = e => e.preventDefault();
+    zone.ondrop = e => { e.preventDefault(); show(e.dataTransfer.files); };
+  </script>
+</main>
+</body>
+</html>

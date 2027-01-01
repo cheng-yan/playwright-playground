@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Login | Playground</title>
+  <link rel="stylesheet" href="/site.css">
+</head>
+<body>
+<main>
+  <h1>Login</h1>
+  <form>
+    <p><label>Username <input name="username"></label></p>
+    <p><label>Password <input name="password" type="password"></label></p>
+    <button>Log in</button>
+  </form>
+  <p role="alert" class="error"></p>
+  <script>
+    document.forms[0].onsubmit = async e => {
+      e.preventDefault();
+      const response = await fetch('/api/login', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(Object.fromEntries(new FormData(e.target))) });
+      if (response.ok) location.href = '/account.html';
+      else document.querySelector('[role=alert]').textContent = (await response.json()).error;
+    };
+  </script>
+</main>
+</body>
+</html>

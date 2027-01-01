@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Account | Playground</title>
+  <link rel="stylesheet" href="/site.css">
+</head>
+<body>
+<main>
+  <h1>Account</h1>
+  <p data-test="welcome"></p>
+  <label>Theme <select><option>light</option><option>dark</option></select></label>
+  <script>
+    fetch('/api/me').then(async r => {
+      if (!r.ok) return location.href = '/login.html';
+      document.querySelector('[data-test=welcome]').textContent = 'Welcome, ' + (await r.json()).user;
+    });
+    const theme = document.querySelector('select');
+    theme.value = localStorage.getItem('theme') ?? 'light';
+    theme.onchange = () => localStorage.setItem('theme', theme.value);
+  </script>
+</main>
+</body>
+</html>

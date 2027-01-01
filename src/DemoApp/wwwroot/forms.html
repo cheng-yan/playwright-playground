@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Forms | Playground</title>
+  <link rel="stylesheet" href="/site.css">
+</head>
+<body>
+<main>
+  <h1>Forms</h1>
+  <form>
+    <p><label>Full name <input name="name" required></label></p>
+    <p><label>Email <input name="email" type="email" placeholder="you@example.com"></label></p>
+    <p><label>Search city <input name="city" autocomplete="off"></label> <span data-test="suggestion"></span></p>
+    <p><label>Country
+      <select name="country"><option value="">Choose</option><option value="au">Australia</option><option value="nz">New Zealand</option></select></label></p>
+    <p><label>Skills
+      <select name="skills" multiple><option>C#</option><option>SQL</option><option>Docker</option></select></label></p>
+    <fieldset><legend>Plan</legend>
+      <label><input type="radio" name="plan" value="free" checked> Free</label>
+      <label><input type="radio" name="plan" value="pro"> Pro</label></fieldset>
+    <p><label><input type="checkbox" name="terms"> I accept the terms</label></p>
+    <p><label>Start date <input type="date" name="start"></label></p>
+    <button>Submit</button>
+  </form>
+  <p role="status"></p>
+  <script>
+    const form = document.forms[0];
+    form.city.addEventListener('keydown', () => setTimeout(() => {
+      document.querySelector('[data-test=suggestion]').textContent = form.city.value.length >= 3 ? 'Did you mean Perth?' : '';
+    }));
+    form.onsubmit = e => {
+      e.preventDefault();
+      const d = new FormData(form);
+      document.querySelector('[role=status]').textContent =
+        `Saved ${d.get('name')}, ${d.get('country')}, ${d.get('plan')}, skills: ${d.getAll('skills').join('+')}`;
+    };
+  </script>
+</main>
+</body>
+</html>

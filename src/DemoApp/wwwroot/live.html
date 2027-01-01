@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Live chat | Playground</title>
+  <link rel="stylesheet" href="/site.css">
+</head>
+<body>
+<main>
+  <h1>Live chat</h1>
+  <form><label>Message <input name="message"></label> <button disabled>Send</button></form>
+  <ul aria-label="Messages"></ul>
+  <script>
+    const socket = new WebSocket(`ws://${location.host}/ws`), form = document.forms[0];
+    socket.onopen = () => form.querySelector('button').disabled = false;
+    socket.onmessage = e => {
+      const item = document.createElement('li');
+      item.textContent = e.data;
+      document.querySelector('ul').append(item);
+    };
+    form.onsubmit = e => { e.preventDefault(); socket.send(form.message.value); form.reset(); };
+  </script>
+</main>
+</body>
+</html>

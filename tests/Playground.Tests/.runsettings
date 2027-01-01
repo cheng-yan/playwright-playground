@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RunSettings>
+  <xUnit>
+    <!-- Test classes run in parallel; tests inside one class run one by one. -->
+    <MaxParallelThreads>4</MaxParallelThreads>
+  </xUnit>
+  <Playwright>
+    <!-- Edge = the chromium engine + the msedge channel. -->
+    <BrowserName>chromium</BrowserName>
+    <LaunchOptions>
+      <Channel>msedge</Channel>
+      <Headless>true</Headless>
+    </LaunchOptions>
+    <!-- What GetByTestId looks for. Both demo sites use data-test; the default is data-testid. -->
+    <TestIdAttribute>data-test</TestIdAttribute>
+    <ExpectTimeout>5000</ExpectTimeout>
+    <ActionTimeout>10000</ActionTimeout>
+    <NavigationTimeout>30000</NavigationTimeout>
+  </Playwright>
+</RunSettings>

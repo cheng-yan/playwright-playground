@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Windows and dialogs | Playground</title>
+  <link rel="stylesheet" href="/site.css">
+</head>
+<body>
+<main>
+  <h1>Windows and dialogs</h1>
+  <section>
+    <a href="/products.html" target="_blank">Open products in new tab</a>
+    <button onclick="window.open('/forms.html', '_blank', 'width=500,height=500')">Open popup window</button>
+  </section>
+  <section>
+    <button onclick="alert('Hello!'); out('alert closed')">Alert</button>
+    <button onclick="out(confirm('Delete it?') ? 'deleted' : 'kept')">Confirm</button>
+    <button onclick="out('name: ' + prompt('Your name?'))">Prompt</button>
+    <button onclick="document.querySelector('dialog').showModal()">HTML dialog</button>
+    <p role="status"></p>
+    <dialog aria-label="Settings"><p>I am normal DOM.</p><form method="dialog"><button>Close</button></form></dialog>
+  </section>
+  <script>const out = t => document.querySelector('[role=status]').textContent = t;</script>
+</main>
+</body>
+</html>

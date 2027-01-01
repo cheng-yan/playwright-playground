@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Todos | Playground</title>
+  <link rel="stylesheet" href="/site.css">
+</head>
+<body>
+<main>
+  <h1>Todos</h1>
+  <form><label>New todo <input name="title"></label> <button>Add</button></form>
+  <p role="alert" class="error"></p>
+  <ul aria-label="Todos"></ul>
+  <script>
+    const list = document.querySelector('ul'), error = document.querySelector('[role=alert]');
+    async function load() {
+      try {
+        const response = await fetch('/api/todos');
+        if (!response.ok) throw new Error();
+        const todos = await response.json();
+        list.replaceChildren(...todos.map(t => {
+          const item = document.createElement('li'), remove = document.createElement('button');
+          item.textContent = t.title + ' ';
+          remove.textContent = 'Delete';
+          remove.onclick = async () => { await fetch('/api/todos/' + t.id, { method: 'DELETE' }); load(); };
+          item.append(remove);
+          return item;
+        }));
+        error.textContent = todos.length ? '' : 'Nothing to do';
+      } catch { error.textContent = 'Could not load todos'; }
+    }
+    document.forms[0].onsubmit = async e => {
+      e.preventDefault();
+      await fetch('/api/todos', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ title: e.target.title.value }) });
+      e.target.reset();
+      load();
+    };
+    load();
+  </script>
+</main>
+</body>
+</html>

@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dynamic content | Playground</title>
+  <link rel="stylesheet" href="/site.css">
+</head>
+<body>
+<main>
+  <h1>Dynamic content</h1>
+  <section>
+    <button id="load">Load data</button>
+    <div data-test="result"></div>
+  </section>
+  <section>
+    <button id="slow" disabled>Enabled later</button>
+    <p data-test="slow-status">waiting</p>
+  </section>
+  <section>
+    <button id="toast">Show toast</button>
+    <div data-test="toasts"></div>
+  </section>
+  <script>
+    const q = s => document.querySelector(s);
+    q('#load').onclick = () => {
+      q('[data-test=result]').textContent = 'Loading...';
+      setTimeout(() => q('[data-test=result]').textContent = 'Data loaded', 1000);
+    };
+    setTimeout(() => q('#slow').disabled = false, 1000);
+    q('#slow').onclick = () => q('[data-test=slow-status]').textContent = 'clicked';
+    q('#toast').onclick = () => {
+      q('[data-test=toasts]').innerHTML = '<p role="alert">Saved!</p>';
+      setTimeout(() => q('[data-test=toasts]').innerHTML = '', 1500);
+    };
+  </script>
+</main>
+</body>
+</html>
